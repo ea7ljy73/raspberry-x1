@@ -3,16 +3,22 @@
 
 **Español** · [English](#english)
 
-Firmware X1 GRX 0.1.0-dev para la HamGeek Raspberry X1. Esta versión es **solo de recepción**: la
-transmisión está bloqueada mientras no se active «Etapa TX instalada» en el menú. Sin la etapa, los
-envíos de CW y los QSO de FT8 se muestran simulados («TX SIM») y nunca se transmite.
+Firmware X1 GRX 0.1.0 (**pre-release**) para la HamGeek Raspberry X1. Esta versión es **solo de
+recepción**: la transmisión está bloqueada en el propio firmware y no se puede activar. En el menú,
+«Etapa TX instalada» aparece como BLOQUEADA. Los envíos de CW y los QSO de FT8 se muestran simulados
+(«TX SIM») y nunca se transmite.
+
+> **Pre-release:** es una versión de pruebas y puede tener fallos. Se ofrece «tal cual», sin
+> garantía. Instalarla y usarla es decisión tuya y bajo tu responsabilidad: **el autor no se hace
+> responsable de ningún daño** que pueda causar el firmware.
 
 ## 1. Instalación
 
 1. Con la radio desconectada, mantén pulsado el botón **BOOTSEL** de la Pico 2 y conecta el USB al
    ordenador. Aparece una unidad llamada `RP2350`.
-   - Si ya tienes X1 GRX instalado, no hace falta abrir la caja: envía la letra `B` por el puerto
-     serie (en Linux, `echo B > /dev/ttyACM0`; en Windows, con el «Monitor serie» del Arduino IDE).
+   - Si ya tienes X1 GRX instalado, no hace falta abrir la caja: envía `@BOOTSEL` por el puerto
+     serie (en Linux, `echo @BOOTSEL > /dev/ttyACM0`; en Windows, con el «Monitor serie» del Arduino
+     IDE y la opción de terminar con «Nueva línea»).
 2. Copia el fichero `.uf2` a esa unidad. La radio se reinicia sola.
 3. La primera vez aparece «Config. por defecto»: es normal.
 
@@ -62,7 +68,7 @@ mantén pulsado para salir.
 | Entrenador CW | ejercicios de escucha y de manipulación |
 | AGC: margen sobre ruido | cuánto sube el AGC sobre el ruido de la banda |
 | Manipulador / Velocidad CW / Retardo CW | yámbico B, yámbico A o recto; WPM; break-in |
-| Etapa TX instalada | desbloquea la transmisión (solo con la etapa montada) |
+| Etapa TX instalada | BLOQUEADA en esta versión: la transmisión no se puede activar |
 | Invertir pantalla, Idioma / Language | aspecto e idioma (español o inglés) |
 | QSO FT8, Anotar QSO FT8, Frec. TX FT8 | automático o manual; preguntar o anotar solo; frecuencia de audio |
 | Indicativo, Locator | tus datos (necesarios para los macros y el libro) |
@@ -134,7 +140,7 @@ Los QSO se guardan en la propia radio. **Menú → Libro de guardia** muestra cu
 al ordenador, envía la letra `L` por el puerto serie: la radio responde con el libro en formato ADIF,
 que puedes pegar en tu programa de log.
 
-## 8. Problemas conocidos (0.1.0-dev)
+## 8. Problemas conocidos (0.1.0)
 
 - Con mucho ruido aún puede colarse alguna ráfaga corta de letras.
 - El audio de CW suena algo «ronco»; está pendiente de revisar.
@@ -146,17 +152,22 @@ que puedes pegar en tu programa de log.
 
 [Español](#es) · **English**
 
-X1 GRX 0.1.0-dev firmware for the HamGeek Raspberry X1. This version is **receive only**: transmit
-stays locked until "TX stage installed" is enabled in the menu. Without the stage, CW sending and FT8
-QSOs are shown as simulated ("TX SIM") and nothing is ever transmitted.
+X1 GRX 0.1.0 (**pre-release**) firmware for the HamGeek Raspberry X1. This version is **receive
+only**: transmit is locked in the firmware itself and cannot be turned on. In the menu, "TX stage
+installed" shows LOCKED. CW sending and FT8 QSOs are shown as simulated ("TX SIM") and nothing is ever
+transmitted.
+
+> **Pre-release:** this is a test version and may have bugs. It is provided "as is", without
+> warranty. Installing and using it is your decision and your responsibility: **the author is not
+> liable for any damage** the firmware may cause.
 
 ## 1. Installation
 
 1. With the radio unplugged, hold the Pico 2's **BOOTSEL** button and plug the USB cable into the PC.
    A drive named `RP2350` appears.
-   - With X1 GRX already installed there is no need to open the case: send the letter `B` over the
-     serial port (on Linux, `echo B > /dev/ttyACM0`; on Windows, with the Arduino IDE "Serial
-     Monitor").
+   - With X1 GRX already installed there is no need to open the case: send `@BOOTSEL` over the
+     serial port (on Linux, `echo @BOOTSEL > /dev/ttyACM0`; on Windows, with the Arduino IDE "Serial
+     Monitor" set to end with "New Line").
 2. Copy the `.uf2` file onto that drive. The radio restarts on its own.
 3. The first time it shows "Default settings": that is normal.
 
@@ -204,7 +215,7 @@ menu), and hold to leave.
 | CW trainer | copying and keying drills |
 | AGC: noise headroom | how far the AGC lifts the band noise |
 | Keyer / CW speed / CW break-in delay | iambic B, iambic A or straight; WPM; break-in |
-| TX stage installed | unlocks transmit (only with the stage fitted) |
+| TX stage installed | LOCKED in this version: transmit cannot be turned on |
 | Invert display, Idioma / Language | look and language (Spanish or English) |
 | FT8 QSO, Log FT8 QSO, FT8 TX freq. | automatic or manual; ask or log on its own; audio frequency |
 | Callsign, Locator | your station data (needed for the macros and the logbook) |
@@ -274,7 +285,7 @@ QSOs are stored in the radio. **Menu → Logbook** shows how many there are. To 
 the letter `L` over the serial port: the radio answers with the logbook in ADIF format, ready to paste
 into your logging program.
 
-## 8. Known issues (0.1.0-dev)
+## 8. Known issues (0.1.0)
 
 - On a very noisy band a short burst of letters can still get through.
 - CW audio sounds somewhat "hoarse"; still to be looked at.

@@ -8,6 +8,10 @@ guía para añadirle la etapa de transmisión.
 
 **Autor:** EA7LJY — [@ea7ljy73](https://github.com/ea7ljy73)
 
+> **Versión actual: [0.1.0 (pre-release)](firmware/)** — solo recepción, con la transmisión
+> bloqueada. Es una versión de pruebas y puede tener fallos. Se ofrece «tal cual» y **el autor no se
+> hace responsable de ningún daño** que pueda causar. Lee el [aviso](#aviso) antes de instalarla.
+
 <p align="center">
   <img src="docs/img/es-arranque.png" width="640" alt="Pantalla de arranque de X1 GRX">
 </p>
@@ -44,21 +48,15 @@ Son capturas reales de la pantalla de 320×170 del equipo, ampliadas ×3.
 - **Libro de guardia** en la propia radio, exportable en formato ADIF por USB.
 - **Estación:** indicativo y locator editables desde el menú.
 - **Idioma:** pantallas en español o inglés.
-- **TX preparado** para cuando se monte la etapa de transmisión: secuenciador, corte por ROE y
-  tiempo máximo. Sin la etapa instalada, el firmware nunca transmite y el QSO de FT8 se muestra
-  simulado.
+- **Transmisión bloqueada** en esta versión: el firmware nunca transmite. Los envíos de CW y los
+  QSO de FT8 se muestran simulados. La transmisión (con secuenciador, corte por ROE y tiempo máximo)
+  se activará en una versión futura, cuando se haya probado con la etapa TX montada.
 
 ## Instalación
 
-1. Descarga el último `X1-GRX-<versión>.uf2` de la carpeta [`firmware/`](firmware/).
-2. Con la radio apagada, mantén pulsado el botón **BOOTSEL** de la Pico y conéctala al PC por USB.
-   Aparece una unidad llamada `RP2350`.
-3. Copia el `.uf2` en esa unidad. La radio se reinicia sola con el nuevo firmware.
-
-Para volver al firmware de fábrica, repite los pasos con el `.uf2` original del fabricante.
-
-La versión actual (0.1.0-dev) está en pruebas; cuando se publique, aparecerá en
-[`firmware/`](firmware/).
+Descarga `X1-GRX-0.1.0-prerelease.uf2` de la carpeta [`firmware/`](firmware/) y cópialo en la
+radio puesta en modo BOOTSEL. Los pasos detallados, cómo comprobar la versión y cómo volver al
+firmware de fábrica están en [`firmware/README.md`](firmware/README.md).
 
 ## Manual de uso
 
@@ -79,13 +77,17 @@ En [`hardware/`](hardware/) tienes:
   arduino-pico (LGPL-2.1) y el Pico SDK (BSD-3-Clause). Sus licencias se entregan con cada versión.
 - **Documentación de hardware:** véase [`LICENSE`](LICENSE).
 
+<a id="aviso"></a>
 ## ⚠️ Aviso
 
 Proyecto independiente: **no está afiliado** a HamGeek, al diseñador de la Raspberry X1 ni a
 Raspberry Pi Ltd. Las marcas pertenecen a sus titulares.
 
-El firmware y la documentación se ofrecen **«tal cual»**, sin garantía. **El autor no se hace
-responsable de ningún daño** al equipo, a la antena, a otros equipos o a personas.
+**X1 GRX es una pre-release**, una versión de pruebas que puede tener fallos. El firmware y la
+documentación se ofrecen **«tal cual»**, sin garantía de ningún tipo. **Ni el autor ni el proyecto
+se hacen responsables de ningún daño** que pueda causar el firmware, directo o indirecto: al equipo,
+a la antena, a otros equipos, a personas, ni de pérdidas de datos o de configuración. Instalar y usar
+el firmware es decisión tuya y bajo tu exclusiva responsabilidad.
 
 **Transmitir requiere licencia de radioaficionado.** Para hacer pruebas, usa carga fantasma y
 vatímetro.
@@ -101,6 +103,10 @@ Alternative firmware for the **HamGeek Raspberry X1** HF SDR receiver (80–10 m
 to adding the transmit stage.
 
 **Author:** EA7LJY — [@ea7ljy73](https://github.com/ea7ljy73)
+
+> **Current version: [0.1.0 (pre-release)](firmware/#english)** — receive only, with transmit
+> locked. This is a test version and may have bugs. It is provided "as is" and **the author is not
+> liable for any damage** it may cause. Read the [disclaimer](#disclaimer) before installing it.
 
 <p align="center">
   <img src="docs/img/en-arranque.png" width="640" alt="X1 GRX boot screen">
@@ -134,20 +140,15 @@ See the [Spanish section](#es) for more screenshots. The whole interface is avai
 - **Logbook** stored in the radio, exported as ADIF over USB.
 - **Station:** callsign and locator, editable from the menu.
 - **Language:** screens in Spanish or English.
-- **TX ready** for when the transmit stage is fitted: sequencer, SWR cut-off and time limit. Without
-  the stage installed the firmware never transmits, and FT8 QSOs are shown as simulated.
+- **Transmit locked** in this version: the firmware never transmits. CW sending and FT8 QSOs are
+  shown as simulated. Transmit (with sequencer, SWR cut-off and time limit) will be enabled in a
+  future version, once it has been tested with the TX stage fitted.
 
 ## Installation
 
-1. Download the latest `X1-GRX-<version>.uf2` from the [`firmware/`](firmware/) folder.
-2. With the radio off, hold the Pico's **BOOTSEL** button and connect it to the PC over USB. A drive
-   named `RP2350` appears.
-3. Copy the `.uf2` onto that drive. The radio restarts on its own with the new firmware.
-
-To go back to the factory firmware, repeat the steps with the manufacturer's original `.uf2`.
-
-The current version (0.1.0-dev) is being tested; once released it will appear in
-[`firmware/`](firmware/).
+Download `X1-GRX-0.1.0-prerelease.uf2` from the [`firmware/`](firmware/) folder and copy it onto
+the radio in BOOTSEL mode. Step-by-step instructions, how to check the version and how to go back to
+the factory firmware are in [`firmware/README.md`](firmware/README.md#english).
 
 ## User manual
 
@@ -169,12 +170,16 @@ CW trainer, FT8 and the logbook.
   release.
 - **Hardware documentation:** see [`LICENSE`](LICENSE).
 
+<a id="disclaimer"></a>
 ## ⚠️ Disclaimer
 
 This is an independent project: it is **not affiliated** with HamGeek, the Raspberry X1 designer or
 Raspberry Pi Ltd. Trademarks belong to their owners.
 
-The firmware and the documentation are provided **"as is"**, without warranty. **The author is not
-liable for any damage** to the radio, the antenna, other equipment or people.
+**X1 GRX is a pre-release**, a test version that may have bugs. The firmware and the documentation
+are provided **"as is"**, without warranty of any kind. **Neither the author nor the project accepts
+any liability for damage** the firmware may cause, direct or indirect: to the radio, the antenna,
+other equipment or people, or for lost data or settings. Installing and using the firmware is your
+decision and entirely at your own risk.
 
 **Transmitting requires an amateur radio licence.** Use a dummy load and a power meter for testing.
